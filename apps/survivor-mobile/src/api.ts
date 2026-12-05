@@ -10,12 +10,12 @@ export type EmergencyAlert = {
   longitude: number | null;
   fallback_location: string | null;
   status: string;
-  dispatches: Array<{
+  dispatches: {
     destination: string;
     label: string;
     delivery_status: string;
     message: string;
-  }>;
+  }[];
 };
 
 export type CreateAlertRequest = {

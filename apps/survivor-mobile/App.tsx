@@ -29,15 +29,15 @@ const colors = {
 };
 
 const supportPlaces = [
-  { name: "POWA (People Opposing Women Abuse)", detail: "Johannesburg counseling and shelter support", phone: "0116424345" },
-  { name: "SADAG Mental Health Line", detail: "24-hour emotional support and referrals", phone: "0800121314" },
-  { name: "LifeLine Johannesburg", detail: "Confidential counseling and crisis support", phone: "0861454545" },
+  { name: "POWA (People Opposing Women Abuse)", detail: "Counseling and shelter support", phone: "0116424345", address: "Sunnyside Office Park, Parktown, Johannesburg" },
+  { name: "SADAG Mental Health Line", detail: "24-hour emotional support and referrals", phone: "0800121314", address: "National helpline serving Johannesburg and South Africa" },
+  { name: "LifeLine Johannesburg", detail: "Confidential counseling and crisis support", phone: "0861454545", address: "Johannesburg and surrounding Gauteng areas" },
 ];
 
 const shelters = [
-  { name: "Soweto Safe House", area: "Soweto, Johannesburg", status: "Demo: 3 beds available", distance: "2.4 km" },
-  { name: "Cape Town Haven", area: "Cape Town", status: "Demo: 5 beds available", distance: "Location needed" },
-  { name: "Durban Family Shelter", area: "Durban", status: "Demo: 2 beds available", distance: "Location needed" },
+  { name: "Soweto Safe House", address: "Soweto, Johannesburg", status: "Demo: 3 beds available", distance: "Johannesburg", phone: "0119331234" },
+  { name: "POWA Support Centre", address: "Parktown, Johannesburg", status: "Demo: 5 spaces available", distance: "Johannesburg", phone: "0116424345" },
+  { name: "Johannesburg Crisis Shelter", address: "Johannesburg CBD", status: "Demo: 2 beds available", distance: "Johannesburg", phone: "0800555555" },
 ];
 
 export default function App() {
@@ -143,10 +143,6 @@ function HomeScreen({ onNavigate }: { onNavigate: (screen: Screen) => void }) {
           </Pressable>
         ))}
       </View>
-      <View style={styles.emergencyNote}>
-        <Text style={styles.emergencyNoteTitle}>Immediate danger?</Text>
-        <Text style={styles.emergencyNoteText}>For a real emergency, contact your local emergency service directly.</Text>
-      </View>
     </>
   );
 }
@@ -220,7 +216,12 @@ function PsychHelpScreen() {
         <View key={place.name} style={styles.listCard}>
           <Text style={styles.cardTitle}>{place.name}</Text>
           <Text style={styles.cardDetail}>{place.detail}</Text>
-          <Pressable style={styles.callButton} onPress={() => Linking.openURL(`tel:${place.phone}`)}><Text style={styles.callButtonText}>Call {place.phone}</Text></Pressable>
+          <Text style={styles.detailLabel}>LOCATION</Text>
+          <Text style={styles.cardDetail}>{place.address}</Text>
+          <View style={styles.actionRow}>
+            <Pressable style={styles.callButton} onPress={() => Linking.openURL(`tel:${place.phone}`)}><Text style={styles.callButtonText}>Call {place.phone}</Text></Pressable>
+            <Pressable style={styles.mapButton} onPress={() => Linking.openURL(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place.address)}`)}><Text style={styles.mapButtonText}>Map</Text></Pressable>
+          </View>
         </View>
       ))}
       <View style={styles.warningCard}><Text style={styles.warningTitle}>Privacy reminder</Text><Text style={styles.bodyText}>Use private browsing and clear call history where it is safe to do so. This demo does not verify current availability.</Text></View>
@@ -305,8 +306,13 @@ function SheltersScreen() {
       {shelters.map((shelter) => (
         <View key={shelter.name} style={styles.listCard}>
           <View style={styles.shelterTop}><Text style={styles.cardTitle}>{shelter.name}</Text><Text style={styles.distance}>{shelter.distance}</Text></View>
-          <Text style={styles.cardDetail}>{shelter.area}</Text>
+          <Text style={styles.detailLabel}>LOCATION</Text>
+          <Text style={styles.cardDetail}>{shelter.address}</Text>
           <Text style={styles.capacity}>{shelter.status}</Text>
+          <View style={styles.actionRow}>
+            <Pressable style={styles.callButton} onPress={() => Linking.openURL(`tel:${shelter.phone}`)}><Text style={styles.callButtonText}>Call {shelter.phone}</Text></Pressable>
+            <Pressable style={styles.mapButton} onPress={() => Linking.openURL(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(shelter.address)}`)}><Text style={styles.mapButtonText}>Map</Text></Pressable>
+          </View>
         </View>
       ))}
       <View style={styles.warningCard}><Text style={styles.warningTitle}>Before travelling</Text><Text style={styles.bodyText}>Call or confirm access first. These are demo providers and not live verified listings.</Text></View>
@@ -377,8 +383,12 @@ const styles = StyleSheet.create({
   listCard: { backgroundColor: colors.white, borderWidth: 1, borderColor: "#DEE5E0", borderRadius: 8, padding: 16, marginBottom: 10 },
   cardTitle: { color: colors.ink, fontSize: 17, fontWeight: "800", marginBottom: 5 },
   cardDetail: { color: "#69756E", lineHeight: 20, marginBottom: 12 },
-  callButton: { height: 44, borderRadius: 7, backgroundColor: colors.pale, alignItems: "center", justifyContent: "center" },
+  detailLabel: { color: "#87958D", fontSize: 11, fontWeight: "800", marginBottom: 4 },
+  actionRow: { flexDirection: "row", gap: 8, marginTop: 4 },
+  callButton: { flex: 1, height: 44, borderRadius: 7, backgroundColor: colors.pale, alignItems: "center", justifyContent: "center" },
   callButtonText: { color: colors.green, fontWeight: "800" },
+  mapButton: { width: 78, height: 44, borderRadius: 7, borderWidth: 1, borderColor: "#BCD0C4", alignItems: "center", justifyContent: "center" },
+  mapButtonText: { color: colors.ink, fontWeight: "800" },
   sectionTitle: { color: colors.ink, fontSize: 21, fontWeight: "800", marginBottom: 10 },
   textInput: { height: 54, borderWidth: 1, borderColor: "#C9D2CC", borderRadius: 8, paddingHorizontal: 14, backgroundColor: colors.white, color: colors.ink },
   resultCard: { backgroundColor: colors.pale, borderLeftWidth: 4, borderLeftColor: colors.green, borderRadius: 6, padding: 14, marginTop: 12 },

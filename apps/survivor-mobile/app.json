@@ -1,0 +1,26 @@
+{
+  "expo": {
+    "name": "Moya",
+    "slug": "moya-survivor-support",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "backgroundColor": "#10281F"
+    },
+    "android": {
+      "package": "za.moya.support",
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION",
+        "CAMERA"
+      ],
+      "adaptiveIcon": {
+        "backgroundColor": "#10281F"
+      }
+    },
+    "web": {
+      "bundler": "metro"
+    }
+  }
+}
